@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Vistoria</title>
+    <link rel="icon" type="image/png" href="img/iconeVistoria.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaria: '#04261E',
+                        fundo: '#F2EDD5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-fundo min-h-screen">
+
+    <nav class="bg-primaria shadow-lg sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <img src="img/iconeVistoria.png" alt="Logo" class="w-10 h-10 object-contain drop-shadow-sm rounded-full bg-fundo">
+                    <h1 class="text-xl font-bold text-white tracking-tight">Vistoria SaaS</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="nome-empresa" class="text-sm font-medium text-fundo/80 hidden sm:block">Carregando...</span>
+                    
+                    <button id="btn-logout" class="text-sm text-fundo hover:text-white transition-colors font-medium border border-fundo/20 hover:border-red-500 hover:bg-red-500 px-3 py-1.5 rounded-lg shadow-sm">Sair</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div>
+                <h2 class="text-2xl font-bold text-primaria">Minhas Vistorias</h2>
+                <p class="text-sm text-primaria/70 mt-1">Gerencie e acompanhe todos os laudos emitidos.</p>
+            </div>
+            
+            <a href="vistoria.html" class="inline-flex items-center justify-center gap-2 bg-primaria hover:bg-primaria/90 text-fundo px-5 py-2.5 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all w-full sm:w-auto border border-primaria/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Nova Vistoria
+            </a>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl border border-primaria/5 overflow-hidden">
+            <div id="lista-vistorias" class="p-6">
+                <div class="flex flex-col items-center justify-center py-12 text-primaria/50">
+                    <svg class="animate-spin h-8 w-8 mb-4 text-primaria" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="text-sm font-medium">Carregando vistorias...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

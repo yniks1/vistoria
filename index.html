@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistoria - Acesso</title>
+    <link rel="icon" type="image/png" href="img/iconeVistoria.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaria: '#04261E',
+                        fundo: '#F2EDD5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-fundo flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl border border-primaria/10 w-full max-w-md transition-all">
+        
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+            <img src="img/iconeVistoria.png" alt="Logo Vistoria SaaS" class="w-45 h-40 object-contain drop-shadow-md">            </div>
+            <h2 class="text-2xl font-bold text-primaria">Vistoria</h2>
+            <p class="text-sm text-primaria/70 mt-1">Acesse sua conta para gerenciar laudos</p>
+        </div>
+        
+        <div class="flex mb-8 bg-fundo/50 p-1 rounded-lg border border-primaria/5">
+            <button id="btn-tab-login" class="w-1/2 py-2 text-sm text-center font-semibold rounded-md bg-white text-primaria shadow-sm transition-all">Entrar</button>
+            <button id="btn-tab-cadastro" class="w-1/2 py-2 text-sm text-center font-semibold rounded-md text-primaria/50 hover:text-primaria transition-all">Criar Conta</button>
+        </div>
+
+        <form id="form-login" class="space-y-5">
+            <div>
+                <label class="block text-sm font-medium text-primaria/80 mb-1">E-mail corporativo</label>
+                <input type="email" id="login-email" required class="block w-full px-4 py-3 bg-fundo/30 border border-primaria/20 rounded-xl focus:bg-white focus:ring-2 focus:ring-primaria/40 focus:border-primaria outline-none transition-all placeholder-primaria/30 text-primaria" placeholder="voce@empresa.com">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-primaria/80 mb-1">Senha</label>
+                <input type="password" id="login-senha" required class="block w-full px-4 py-3 bg-fundo/30 border border-primaria/20 rounded-xl focus:bg-white focus:ring-2 focus:ring-primaria/40 focus:border-primaria outline-none transition-all placeholder-primaria/30 text-primaria" placeholder="••••••••">
+            </div>
+            <button type="submit" class="w-full bg-primaria text-fundo py-3 rounded-xl font-semibold shadow-md hover:bg-primaria/90 hover:shadow-lg transition-all mt-2">
+                Acessar Plataforma
+            </button>
+        </form>
+
+        <form id="form-cadastro" class="space-y-5 hidden">
+            <div>
+                <label class="block text-sm font-medium text-primaria/80 mb-1">Nome da Empresa</label>
+                <input type="text" id="cad-nome" required class="block w-full px-4 py-3 bg-fundo/30 border border-primaria/20 rounded-xl focus:bg-white focus:ring-2 focus:ring-primaria/40 focus:border-primaria outline-none transition-all placeholder-primaria/30 text-primaria" placeholder="Sua Empresa Ltda">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-primaria/80 mb-1">E-mail administrador</label>
+                <input type="email" id="cad-email" required class="block w-full px-4 py-3 bg-fundo/30 border border-primaria/20 rounded-xl focus:bg-white focus:ring-2 focus:ring-primaria/40 focus:border-primaria outline-none transition-all placeholder-primaria/30 text-primaria" placeholder="admin@empresa.com">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-primaria/80 mb-1">Criar Senha (mín. 6 caracteres)</label>
+                <input type="password" id="cad-senha" required class="block w-full px-4 py-3 bg-fundo/30 border border-primaria/20 rounded-xl focus:bg-white focus:ring-2 focus:ring-primaria/40 focus:border-primaria outline-none transition-all placeholder-primaria/30 text-primaria" placeholder="••••••••">
+            </div>
+            <button type="submit" class="w-full bg-primaria text-fundo py-3 rounded-xl font-semibold shadow-md hover:bg-primaria/90 hover:shadow-lg transition-all mt-2">
+                Registrar Empresa
+            </button>
+        </form>
+
+        <p id="msg-erro" class="text-red-600 text-sm text-center font-medium mt-6 hidden bg-red-50 py-2 rounded-lg border border-red-100"></p>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

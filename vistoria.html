@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Vistoria - SaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen pb-10">
+
+    <nav class="bg-blue-600 p-4 text-white flex justify-between items-center shadow-md">
+        <h1 class="text-xl font-bold">Nova Vistoria</h1>
+        <a href="dashboard.html" class="text-sm underline">Voltar</a>
+    </nav>
+
+    <main class="max-w-3xl mx-auto mt-6 p-4">
+        <form id="form-vistoria" class="bg-white p-6 rounded-xl shadow-md space-y-8">
+            
+            <!-- BLOCO 1: Identificação -->
+            <section>
+                <h2 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">1. Identificação do Veículo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium">Placa</label>
+                        <input type="text" id="placa" required class="w-full p-2 border rounded uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium">Hodômetro (KM)</label>
+                        <input type="number" id="km" required class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium">Chassi</label>
+                        <input type="text" id="chassi" required class="w-full p-2 border rounded uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium">Renavam</label>
+                        <input type="text" id="renavam" required class="w-full p-2 border rounded">
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCO 2: Itens Críticos (Reprova Automático) -->
+            <section>
+                <h2 class="text-lg font-bold text-red-600 border-b pb-2 mb-4">2. Itens Críticos (Estrutura/Segurança)</h2>
+                <p class="text-xs text-gray-500 mb-4">Qualquer item "Não Conforme" reprovará a vistoria.</p>
+                
+                <div class="space-y-3" id="bloco-criticos">
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Estrutura (Longarinas/Colunas)</span>
+                        <select class="border p-1 rounded critico" required>
+                            <option value="conforme">Conforme</option>
+                            <option value="nao_conforme">Não Conforme</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Indícios de Sinistro Grave</span>
+                        <select class="border p-1 rounded critico" required>
+                            <option value="conforme">Conforme (Sem indícios)</option>
+                            <option value="nao_conforme">Não Conforme (Cortes/Soldas)</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Vidros (Trincas/Rachaduras)</span>
+                        <select class="border p-1 rounded critico" required>
+                            <option value="conforme">Conforme</option>
+                            <option value="nao_conforme">Não Conforme</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCO 3: Itens Estéticos e Funcionais -->
+            <section>
+                <h2 class="text-lg font-bold text-yellow-600 border-b pb-2 mb-4">3. Itens Estéticos / Funcionais</h2>
+                <p class="text-xs text-gray-500 mb-4">Itens "Não Conforme" geram aprovação com restrições.</p>
+                
+                <div class="space-y-3" id="bloco-esteticos">
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Carroceria (Amassados/Riscos)</span>
+                        <select class="border p-1 rounded estetico" required>
+                            <option value="conforme">Conforme</option>
+                            <option value="nao_conforme">Não Conforme</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Pintura e Verniz</span>
+                        <select class="border p-1 rounded estetico" required>
+                            <option value="conforme">Conforme</option>
+                            <option value="nao_conforme">Não Conforme</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+                        <span class="text-sm">Faróis e Lanternas</span>
+                        <select class="border p-1 rounded estetico" required>
+                            <option value="conforme">Conforme</option>
+                            <option value="nao_conforme">Não Conforme</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Observações -->
+            <section>
+                <label class="block text-sm font-medium mb-2">Observações Gerais</label>
+                <textarea id="observacoes" rows="3" class="w-full p-2 border rounded" placeholder="Detalhe aqui as avarias..."></textarea>
+            </section>
+
+            <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-md font-bold text-lg hover:bg-blue-700 transition">
+                Finalizar Vistoria
+            </button>
+            <p id="msg-salvando" class="text-center text-blue-500 font-bold hidden">Salvando vistoria, aguarde...</p>
+        </form>
+    </main>
+
+    <script type="module" src="js/vistoria.js"></script>
+</body>
+</html>
